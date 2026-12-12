@@ -4,6 +4,9 @@
 # 跑批中间产物与数据（体积大，works.jsonl 单文件超 1GB，且会持续增长）
 pipeline/data/
 
+# 每日自动更新的分布日报（由 pipeline/report_distribution.py 再生成，不入库）
+output/distribution/
+
 # Python 缓存
 __pycache__/
 *.py[cod]

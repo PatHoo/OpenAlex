@@ -12,6 +12,9 @@
 #     故本脚本把闸门提到 $13（覆盖继承值），确保 5000 人全量能跑满。
 #   - 全程 --no-fresh / --no-backup：不重建子集、不重复备份已发布文件。
 #   - 日志追加到 ~/openalex-logs，便于跨天追溯。
+#   - 每次运行结束都会调用 pipeline/report_distribution.py 更新分布日报
+#     （output/distribution/ 下的 latest.md / *.csv / history.csv），无论本轮是
+#     续抓、落库还是等待额度，便于逐日跟踪国家与机构结构。
 #
 # 用法：
 #   bash design/auto_continue_5000.sh            # 正常运行（抓或落库）
@@ -31,6 +34,18 @@ mkdir -p "$LOG_DIR"
 
 STATUS_ONLY=0
 [[ "${1:-}" == "--status" ]] && STATUS_ONLY=1
+
+# ---------- 退出时更新分布日报（覆盖所有正常退出路径；--status 只读不写） ----------
+report_dist() {
+    [[ $STATUS_ONLY -eq 1 ]] && return 0
+    local tag="auto"
+    [[ -f "$BASE/5000_DONE.flag" ]] && tag="done"
+    if [[ -f "$ROOT/pipeline/report_distribution.py" ]]; then
+        "$PY" "$ROOT/pipeline/report_distribution.py" --root "$ROOT" --tag "$tag" \
+            >> "$LOG_DIR/auto_5000_dist.log" 2>&1 || echo "[WARN] 分布统计失败（不影响跑批）"
+    fi
+}
+trap report_dist EXIT
 
 # ---------- 全局完成标记（落库成功后写入，避免后续触发重复落库） ----------
 FLAG="$BASE/5000_DONE.flag"
@@ -70,6 +85,13 @@ if (( DONE >= SUBSET )); then
         echo "[DONE] 已写入完成标记 $FLAG"
     fi
     exit "$rc"
+fi
+
+# ---------- 进程锁：已有抓取进程在跑则不重复启动（避免并发写同一 checkpoint） ----------
+# 注意：放在落库分支之后，抓完要落库时不受此锁影响。
+if pgrep -f "rerun_1000.py.*--stage fetch" >/dev/null 2>&1; then
+    echo "[SKIP] 检测到已有抓取进程在运行，本次只更新分布日报，不重复启动"
+    exit 0
 fi
 
 # ---------- 额度预检（两把 key 至少一把有余额） ----------
