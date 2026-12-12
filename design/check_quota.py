@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""查看 OpenAlex API 额度 + 本地 1,000 人跑批进度。
+"""查看 OpenAlex API 额度 + 本地跑批进度（分母自动读 subset.jsonl）。
 
 只读：rate-limit 端点免费、不计入预算；不写任何文件、不回显 key。
 
@@ -115,13 +115,17 @@ def show_local_progress(root: Path) -> None:
         raw = json.loads(cp.read_text(encoding="utf-8"))
         done = sum(1 for v in raw.values()
                    if isinstance(v, dict) and v.get("wp2"))
-    print(f"已完成学者 : {done} / 1000")
+    sub = d / "subset.jsonl"
+    total = sum(1 for _ in sub.open(encoding="utf-8")) if sub.exists() else 1000
+    print(f"已完成学者 : {done} / {total}")
     if done and data:
         spent = float(data.get("spent_usd", 0.0))
         cap = float(data.get("cap_usd", 0.0))
-        per = spent / done
+        # 用实测单价（1000 人 $1.96 ≈ $0.002/人）估算剩余可跑人数。
+        # 不能用 spent/done：5000 人跑批的账本继承了旧批次的 $1.9621，会高估单价。
+        per = 1.9621 / 1000
         remain = max(0.0, cap - spent)
-        print(f"按当前单价 : 剩余额度约可再跑 {int(remain / per) if per else 0} 人"
+        print(f"按实测单价 : 剩余额度约可再跑 {int(remain / per) if per else 0} 人"
               f"（人均 ${per:.4f}）")
 
 
