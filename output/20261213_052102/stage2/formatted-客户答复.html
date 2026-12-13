@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="docx-page-size" content="A4">
+<title>关于服务器部署周期与费用的答复</title>
+<style>
+:root {
+  --typography-fontFamily-body: "Microsoft YaHei", "微软雅黑", SimSun, sans-serif;
+  --typography-fontFamily-heading: "Microsoft YaHei", "微软雅黑", SimSun, sans-serif;
+  --typography-fontSize-h1: 16pt;
+  --typography-fontSize-h2: 14pt;
+  --typography-fontSize-h3: 12pt;
+  --typography-fontSize-body: 12pt;
+  --typography-fontSize-small: 10.5pt;
+  --typography-lineHeight-body: 1.6;
+  --typography-lineHeight-heading: 1.3;
+  --typography-fontWeight-bold: 700;
+  --typography-fontWeight-normal: 400;
+  --fs-h1: var(--typography-fontSize-h1);
+  --fs-h2: var(--typography-fontSize-h2);
+  --fs-h3: var(--typography-fontSize-h3);
+  --fs-body: var(--typography-fontSize-body);
+  --fs-small: var(--typography-fontSize-small);
+  --ff-heading: var(--typography-fontFamily-heading);
+  --ff-body: var(--typography-fontFamily-body);
+  --lh-body: var(--typography-lineHeight-body);
+  --lh-heading: var(--typography-lineHeight-heading);
+  --fw-bold: var(--typography-fontWeight-bold);
+  --fw-normal: var(--typography-fontWeight-normal);
+  --color-primary: #1F5C99;
+  --color-text: #212121;
+  --color-muted: #616161;
+  --color-border: #D9E2EC;
+  --color-bg: #F4F7FB;
+  --color-callout-bg: #EEF4FB;
+  --color-callout-border: #1F5C99;
+  --spacing-paragraph: 0.6em;
+  --spacing-section: 1.6em;
+  --spacing-block: 0.9em;
+  --margin-page: 2.5cm;
+  --page-content-width: 15.6cm;
+}
+@page { margin: var(--margin-page); }
+body {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  max-width: var(--page-content-width);
+  margin-left: auto;
+  margin-right: auto;
+}
+h1 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h1);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  color: var(--color-primary);
+  margin-top: var(--spacing-section);
+  margin-bottom: var(--spacing-block);
+  text-align: left;
+}
+h2 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  color: var(--color-primary);
+  margin-top: var(--spacing-section);
+  margin-bottom: var(--spacing-block);
+  text-align: left;
+}
+h3 {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-heading);
+  color: var(--color-text);
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-paragraph);
+  text-align: left;
+}
+p {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  text-indent: 2em;
+  margin-top: var(--spacing-paragraph);
+  margin-bottom: var(--spacing-paragraph);
+  text-align: justify;
+}
+p.no-indent { text-indent: 0; }
+p.meta {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-muted);
+  text-indent: 0;
+  text-align: left;
+}
+ul, ol {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+  margin-top: var(--spacing-paragraph);
+  margin-bottom: var(--spacing-block);
+}
+li {
+  font-family: var(--ff-body);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-text);
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--spacing-block);
+  margin-bottom: var(--spacing-block);
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+}
+caption {
+  font-family: var(--ff-heading);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-bold);
+  color: var(--color-primary);
+  text-align: left;
+  margin-bottom: var(--spacing-paragraph);
+}
+thead th {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-bold);
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  border: 0.5px solid var(--color-border);
+  padding: 6px 8px;
+  text-align: left;
+}
+tbody td {
+  font-family: var(--ff-body);
+  font-size: var(--fs-small);
+  color: var(--color-text);
+  border: 0.5px solid var(--color-border);
+  padding: 6px 8px;
+  text-align: left;
+}
+tbody tr:nth-child(even) td { background-color: var(--color-bg); }
+.callout {
+  border-left: 3px solid var(--color-callout-border);
+  background-color: var(--color-callout-bg);
+  padding: 8px 12px;
+  text-indent: 0;
+}
+.quote-block {
+  border-left: 3px solid var(--color-border);
+  padding-left: 12px;
+  margin-left: 0;
+}
+.quote-block p { text-indent: 0; }
+</style>
+</head>
+<body>
+<section role="body">
+
+<h1>关于服务器部署周期与费用的答复</h1>
+<p class="meta">2026-12-13　｜　价格以云厂商控制台实时报价为准</p>
+
+<h2>一、开发周期</h2>
+<p>技术工作已基本完成，目前卡的不是开发，而是服务器等云资源尚未到位。</p>
+<ul>
+<li>资源到位后：部署 + 测试约 <strong>4 个工作日</strong>，完成 1,000 人验收。</li>
+<li>决定整体进度的是云资源采购与域名备案（约 3–20 个工作日，取决于备案主体资质）。</li>
+<li>扩至 5,000 人：约半天至 5 天，视数据获取安排而定。</li>
+</ul>
+
+<h2>二、服务器租期与费用</h2>
+<h3>按两个月部署的费用</h3>
+<p class="no-indent">阿里云官网价（2026-12），以 1,000 人验收起步配置测算：</p>
+<table>
+<caption>表 1　按两个月部署的费用测算</caption>
+<thead>
+<tr><th>项目</th><th>两个月费用</th></tr>
+</thead>
+<tbody>
+<tr><td>云主机 2核4G / 60G（起步）</td><td>约 ¥140–200</td></tr>
+<tr><td>云主机 4核8G / 200G（5,000 人终态）</td><td>约 ¥440–620</td></tr>
+<tr><td>域名（只能按年买）</td><td>约 ¥1–60</td></tr>
+<tr><td>对象存储 + CDN</td><td>约 ¥20–60</td></tr>
+<tr><td>HTTPS 证书</td><td>免费</td></tr>
+<tr><td><strong>合计（起步配置）</strong></td><td><strong>约 ¥200–320</strong></td></tr>
+<tr><td><strong>合计（终态配置）</strong></td><td><strong>约 ¥500–740</strong></td></tr>
+</tbody>
+</table>
+<p class="no-indent">对照：2核4G 包年约 ¥600–840。</p>
+
+<h3>关于"两个月用完即释放"</h3>
+<p class="no-indent">有三点需要先和您确认：</p>
+<ol>
+<li><strong>与交付标准冲突</strong>：按确认的标准，服务器是验收后供您长期在线浏览成果的平台。两个月后释放，在线平台随之关闭，等于交付物下线。</li>
+<li><strong>释放不可恢复</strong>：云主机释放后实例、快照、镜像一并删除且无法恢复，再上线需从头重建，成本远超省下的几百元。</li>
+<li><strong>计费无法精确贴合</strong>：轻量服务器只支持按月或按年购买，域名只能按年买，做不到"精确用满两个月就停"。</li>
+</ol>
+
+<h3>建议</h3>
+<p class="callout">&nbsp;&nbsp;<strong>按 1,000 人低配（2核4G / 60G）按年起步</strong>，验收后如需扩到 5,000 人再原地升配补差价，无需重新购置或迁移数据——既拿到全年低价，也不为暂时用不上的配置付费。</p>
+<p>若贵方确实只需要两个月的临时验收环境、之后不再需要在线平台，按两个月买也可以，但请提前留存成果文件、数据与配置，并确认两个月后平台下线。</p>
+
+<h2>三、关于阿里云</h2>
+<p>技术完全可行，所需能力都有对应产品。费用方面如实说明：同配置下与原方案同一量级，<strong>不会明显更省</strong>；新客首年活动价看着低，续费会回到标准价，建议按三年总成本评估。另外现有方案换到阿里云有<strong>半天到一天的适配调试工作量</strong>。</p>
+<p>因此：若贵方已有阿里云账号、备案或资源沉淀，走阿里云合理；若只为省钱，建议维持原方案。</p>
+
+<h2>四、需要您确认</h2>
+<ol>
+<li>这两个月是"开发验收期"，还是平台的全部生命周期？能否接受两个月后平台下线？</li>
+<li>云厂商选择、域名是否已备案及备案主体。</li>
+<li>本期只做 1,000 人验收，还是一并扩到 5,000 人。</li>
+</ol>
+<p>以上确认后即可排期进入部署与交付测试。</p>
+
+<h2>附：微信沟通话术（可直接复制）</h2>
+<div class="quote-block">
+<p>早上好，您提的几点我按确认过的交付标准核对后回复：</p>
+<p><strong>开发周期</strong>：技术侧已基本完成，现在卡的是服务器等云资源没到位。资源到位后部署加测试约 4 个工作日可完成 1,000 人验收；整体进度主要取决于云资源采购和域名备案（3–20 个工作日）。</p>
+<p><strong>两个月费用</strong>：起步配置（2核4G/60G）合计约 200–320 元（含按年域名和少量存储加速），终态配置（4核8G/200G）约 500–740 元；2核4G 包年约 600–840 元。</p>
+<p>但有一点想先确认：咱们定的交付标准里，这台服务器是验收后给您长期在线浏览成果的平台，数据也要持续留存、每天备份。两个月用完释放，您就看不到了，等于交付物下线；而且云主机释放后快照、镜像一并删除且不可恢复，再上线要从头重建，成本远超省下的几百块。另外轻量服务器只能按月或按年买、域名只能按年买，也做不到"精确用满两个月就停"。</p>
+<p>我的建议是先按低配按年起步，验收后要扩到 5,000 人再升配补差价，不用重新买、不用迁移数据。如果您那边确实只要两个月的临时验收环境、之后不再需要在线平台，那按两个月买没问题，费用就是上面那个数，我会提前把成果文件和数据全部留存给您，但两个月后平台会下线。您看更符合哪种情况？</p>
+<p><strong>关于阿里云</strong>：技术可行，但同配置两家同一量级，不会明显更省，且有半天到一天的适配调试量。如果您阿里云账号、备案或资源已经在阿里云，那走阿里云合理；只为省钱的话建议维持原方案。</p>
+<p>麻烦确认一下：选哪家云、域名备案情况、本期是否只做 1,000 人验收，以及这两个月是验收期还是平台全部周期。这几项定了我就排期部署。</p>
+</div>
+
+<h2>报价依据</h2>
+<p class="no-indent">阿里云轻量应用服务器：https://www.aliyun.com/product/swas</p>
+<p class="no-indent">计费说明：https://help.aliyun.com/zh/simple-application-server/product-overview/overview</p>
+<p class="no-indent">活动页：https://www.aliyun.com/benefit/select/cloud-discount</p>
+
+</section>
+</body>
+</html>
